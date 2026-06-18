@@ -196,7 +196,7 @@ func newSinkMux(
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "agentcookie sink: cookie policy load failed: %v\n", err)
 			recordSinkReject(sinkState, stateWriter, err)
-			http.Error(w, "load blocklist: "+err.Error(), http.StatusInternalServerError)
+			http.Error(w, "load cookie policy: "+err.Error(), http.StatusInternalServerError)
 			return
 		}
 		blockMatcher := protocol.NewBlocklistMatcher(bl)

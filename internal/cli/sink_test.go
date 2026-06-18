@@ -203,7 +203,7 @@ func TestApplySidecarOnlyToSink_EmptyCookies(t *testing.T) {
 	}
 }
 
-func TestSinkSyncMalformedBlocklistReturns500AndWritesNothing(t *testing.T) {
+func TestSinkSyncMalformedCookiePolicyReturns500AndWritesNothing(t *testing.T) {
 	fx := newSinkHandlerFixture(t, false)
 	writeCLIFile(t, filepath.Join(fx.configDir, "blocklist.yaml"), `
 version: 1
@@ -219,8 +219,8 @@ unexpected: true
 	if rec.Code != http.StatusInternalServerError {
 		t.Fatalf("status = %d, want 500; body=%q", rec.Code, rec.Body.String())
 	}
-	if !strings.Contains(rec.Body.String(), "load blocklist") {
-		t.Errorf("response should name blocklist load failure, got %q", rec.Body.String())
+	if !strings.Contains(rec.Body.String(), "load cookie policy") {
+		t.Errorf("response should name cookie policy load failure, got %q", rec.Body.String())
 	}
 	if _, err := os.Stat(fx.sidecarPath()); !os.IsNotExist(err) {
 		t.Fatalf("sidecar should be untouched on malformed blocklist, stat err=%v", err)
